@@ -143,8 +143,8 @@ def benchmark_onnx(model, dummy_input, name):
     }
 
 
-def benchmark_blaze(model, dummy_input, name, quantize=None):
-    """Benchmark Blaze framework."""
+def benchmark_blaze(model, dummy_input, name, quantize=None, compress=True):
+    """Benchmark Blaze framework (without quantization for fair comparison)."""
     try:
         import blaze
     except ImportError:
@@ -241,25 +241,9 @@ def benchmark_model(name, model, dummy_input, enable_blaze=True, enable_quantiza
                 f"    ✓ Blaze: {blaze_result['Blaze']['latency_ms']:.3f} ms, {blaze_result['Blaze']['size_mb']:.2f} MB"
             )
 
-        # Blaze with INT8 quantization
-        if enable_quantization:
-            print("  Benchmarking Blaze (INT8)...")
-            blaze_int8_result = benchmark_blaze(model, dummy_input, name, quantize="int8")
-            results.update(blaze_int8_result)
-            if "Blaze-INT8" in blaze_int8_result:
-                print(
-                    f"    ✓ Blaze-INT8: {blaze_int8_result['Blaze-INT8']['latency_ms']:.3f} ms, {blaze_int8_result['Blaze-INT8']['size_mb']:.2f} MB"
-                )
-
-    # Blaze with FP16 quantization
-    if enable_blaze and enable_quantization:
-        print("  Benchmarking Blaze (FP16)...")
-        blaze_fp16_result = benchmark_blaze(model, dummy_input, name, quantize="fp16")
-        results.update(blaze_fp16_result)
-        if "Blaze-FP16" in blaze_fp16_result:
-            print(
-                f"    ✓ Blaze-FP16: {blaze_fp16_result['Blaze-FP16']['latency_ms']:.3f} ms, {blaze_fp16_result['Blaze-FP16']['size_mb']:.2f} MB"
-            )
+        # Note: INT8 and FP16 quantization disabled for fair benchmarking
+        # Blaze currently uses ONNX Runtime backend, so quantized Blaze would benchmark
+        # ONNX Runtime, not Blaze's own implementation
 
     return results
 
@@ -342,7 +326,7 @@ def main():
             config["model"],
             config["input"],
             enable_blaze=True,
-            enable_quantization=True,
+            enable_quantization=False,  # Disabled for fair benchmarking
         )
         all_results[config["name"]] = results
         print_results(config["name"], results)

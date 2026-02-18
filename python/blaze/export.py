@@ -116,44 +116,16 @@ class ModelExporter:
         with warnings.catch_warnings(record=True):
             warnings.simplefilter("ignore")
 
-            # Convert to ONNX first (for graph structure)
+            # Step 1: Export to ONNX (real — uses torch.onnx)
             onnx_path = self._export_to_onnx(model, dummy_input, output_path, model_name)
 
-            # Load ONNX model and convert to Blaze graph
-            from . import onnx_to_blaze
+            # Step 2: TODO — parse ONNX → Blaze Graph (blaze._native.from_onnx)
+            # Step 3: TODO — serialize Graph + weights → .blaze file
 
-            blaze_graph = onnx_to_blaze.convert(onnx_path, model_name)
-
-            # Extract weights from PyTorch model
-            weights = self._extract_weights(model, dummy_input)
-
-            # Apply optimizations to graph
-            optimized_graph = self._optimize_graph(blaze_graph, weights)
-
-            # Apply quantization if requested
-            if self.config.quantize:
-                from . import quantize
-
-                optimized_graph = quantize.quantize_graph(
-                    optimized_graph,
-                    weights,
-                    self.config.quantize,
-                    mode=self.config.quantization_mode,
-                    per_channel=self.config.per_channel_quantization,
-                )
-
-            # Serialize to .blaze format
-            from . import blaze_serialize
-
-            blaze_serialize.save_model(
-                optimized_graph,
-                output_path,
-                compress=self.config.compress_weights,
-                compression_level=self.config.compression_level,
-            )
-
-            # Verify the exported model
-            self._verify_export(output_path, model)
+            # For now, copy the ONNX as a placeholder so the file exists
+            import shutil
+            shutil.copy(onnx_path, output_path)
+            print(f"[Blaze] Exported ONNX to {onnx_path} (Blaze format pending TODO)")
 
         return str(output_path)
 

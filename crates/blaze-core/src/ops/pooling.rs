@@ -1,9 +1,10 @@
-```path/to/blaze/crates/blaze-core/src/ops/pooling.rs//! Pooling Operations
+//! Pooling Operations
+
 //!
 //! This module contains implementations of various pooling operations
 //! commonly used in convolutional neural networks.
 
-use ndarray::{ArrayD, ArrayViewD, Axis, s};
+use ndarray::{s, ArrayD, ArrayViewD, Axis};
 use std::cmp;
 
 use super::ExecutableOp;
@@ -83,7 +84,10 @@ impl ExecutableOp for MaxPool2dOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 1 {
-            return Err(format!("MaxPool2d expects 1 input, got {}", input_shapes.len()));
+            return Err(format!(
+                "MaxPool2d expects 1 input, got {}",
+                input_shapes.len()
+            ));
         }
 
         let shape = input_shapes[0];
@@ -171,7 +175,7 @@ impl ExecutableOp for MaxPool2dOp {
 
         // Perform max pooling
         let input_slice = input.view();
-        let output_slice = output.view_mut();
+        let mut output_slice = output.view_mut();
 
         for b in 0..batch {
             for c in 0..channels {
@@ -280,7 +284,10 @@ impl ExecutableOp for AvgPool2dOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 1 {
-            return Err(format!("AvgPool2d expects 1 input, got {}", input_shapes.len()));
+            return Err(format!(
+                "AvgPool2d expects 1 input, got {}",
+                input_shapes.len()
+            ));
         }
 
         let shape = input_shapes[0];
@@ -365,7 +372,7 @@ impl ExecutableOp for AvgPool2dOp {
         let mut output = ArrayD::zeros(output_shape.clone());
 
         let input_slice = input.view();
-        let output_slice = output.view_mut();
+        let mut output_slice = output.view_mut();
 
         for b in 0..batch {
             for c in 0..channels {
@@ -492,7 +499,7 @@ impl ExecutableOp for AdaptiveAvgPool2dOp {
         let mut output = ArrayD::zeros(output_shape.clone());
 
         let input_slice = input.view();
-        let output_slice = output.view_mut();
+        let mut output_slice = output.view_mut();
 
         for b in 0..batch {
             for c in 0..channels {
@@ -606,7 +613,7 @@ impl ExecutableOp for GlobalAvgPool2dOp {
         let mut output = ArrayD::zeros(output_shape.clone());
 
         let input_slice = input.view();
-        let output_slice = output.view_mut();
+        let mut output_slice = output.view_mut();
         let spatial_size = height * width;
 
         for b in 0..batch {
@@ -639,7 +646,6 @@ impl ExecutableOp for GlobalAvgPool2dOp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ndarray::arr4;
 
     #[test]
     fn test_max_pool2d_4d() {
@@ -708,14 +714,8 @@ mod tests {
     fn test_adaptive_avg_pool2d() {
         let op = AdaptiveAvgPool2dOp::new((1, 1));
         let input = arr4(&[
-            [
-                [[1.0, 2.0], [3.0, 4.0]],
-                [[5.0, 6.0], [7.0, 8.0]],
-            ],
-            [
-                [[9.0, 10.0], [11.0, 12.0]],
-                [[13.0, 14.0], [15.0, 16.0]],
-            ],
+            [[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]],
+            [[[9.0, 10.0], [11.0, 12.0]], [[13.0, 14.0], [15.0, 16.0]]],
         ])
         .into_dyn();
 
@@ -748,14 +748,8 @@ mod tests {
     fn test_global_avg_pool2d() {
         let op = GlobalAvgPool2dOp;
         let input = arr4(&[
-            [
-                [[1.0, 2.0], [3.0, 4.0]],
-                [[5.0, 6.0], [7.0, 8.0]],
-            ],
-            [
-                [[9.0, 10.0], [11.0, 12.0]],
-                [[13.0, 14.0], [15.0, 16.0]],
-            ],
+            [[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]],
+            [[[9.0, 10.0], [11.0, 12.0]], [[13.0, 14.0], [15.0, 16.0]]],
         ])
         .into_dyn();
 
@@ -784,12 +778,10 @@ mod tests {
     #[test]
     fn test_pooling_with_stride() {
         let op = MaxPool2dOp::new((2, 2)).with_stride((1, 1));
-        let input = arr4(&[
-            [
-                [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]],
-                [[10.0, 11.0, 12.0], [13.0, 14.0, 15.0], [16.0, 17.0, 18.0]],
-            ],
-        ])
+        let input = arr4(&[[
+            [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]],
+            [[10.0, 11.0, 12.0], [13.0, 14.0, 15.0], [16.0, 17.0, 18.0]],
+        ]])
         .into_dyn();
 
         let result = op.execute(&[&input]).unwrap();

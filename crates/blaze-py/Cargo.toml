@@ -2,31 +2,20 @@
 name = "blaze-py"
 version.workspace = true
 edition.workspace = true
-authors.workspace = true
-license.workspace = true
-repository.workspace = true
 
 [lib]
 name = "blaze"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { workspace = true }
-numpy = { workspace = true }
+pyo3   = { workspace = true }
+numpy  = { workspace = true }
 ndarray = { workspace = true }
-rayon = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
-bincode = { workspace = true }
-
-# Internal crates
-blaze-core = { workspace = true }
-blaze-compiler = { workspace = true }
-blaze-runtime = { workspace = true }
-blaze-serialize = { workspace = true }
-blaze-quantize = { workspace = true }
-
-[features]
-default = ["extension-module"]
-extension-module = ["pyo3/extension-module"]
-python3 = ["pyo3/python3"]
+blaze-core       = { workspace = true }
+blaze-compiler   = { workspace = true }
+blaze-runtime    = { workspace = true }
+blaze-serialize  = { workspace = true }
+blaze-quantize   = { workspace = true }
+rayon            = { workspace = true }
+serde             = { version = "1.0", features = ["derive"] }
+serde_json        = "1.0"

@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ops/binary.rs//! Binary Arithmetic Operations
+//! Binary Arithmetic Operations
+
 //!
 //! This module contains implementations of element-wise binary operations
 //! that operate on two tensors, supporting NumPy-style broadcasting.
@@ -49,7 +50,7 @@ impl ExecutableOp for AddOp {
             let mut output = ArrayD::zeros(output_shape);
 
             Zip::from(&mut output)
-                .and.broadcast(input1)
+                .and_broadcast(input1)
                 .and_broadcast(input2)
                 .for_each(|o, &a, &b| *o = a + b);
 
@@ -430,7 +431,10 @@ impl ExecutableOp for GreaterOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 2 {
-            return Err(format!("Greater expects 2 inputs, got {}", input_shapes.len()));
+            return Err(format!(
+                "Greater expects 2 inputs, got {}",
+                input_shapes.len()
+            ));
         }
         let output_shape = broadcast_shapes(input_shapes[0], input_shapes[1])?;
         Ok(vec![output_shape])
@@ -475,7 +479,10 @@ impl ExecutableOp for LessEqualOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 2 {
-            return Err(format!("LessEqual expects 2 inputs, got {}", input_shapes.len()));
+            return Err(format!(
+                "LessEqual expects 2 inputs, got {}",
+                input_shapes.len()
+            ));
         }
         let output_shape = broadcast_shapes(input_shapes[0], input_shapes[1])?;
         Ok(vec![output_shape])
@@ -520,7 +527,10 @@ impl ExecutableOp for GreaterEqualOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 2 {
-            return Err(format!("GreaterEqual expects 2 inputs, got {}", input_shapes.len()));
+            return Err(format!(
+                "GreaterEqual expects 2 inputs, got {}",
+                input_shapes.len()
+            ));
         }
         let output_shape = broadcast_shapes(input_shapes[0], input_shapes[1])?;
         Ok(vec![output_shape])
@@ -528,7 +538,10 @@ impl ExecutableOp for GreaterEqualOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 2 {
-            return Err(format!("GreaterEqual expects 2 inputs, got {}", inputs.len()));
+            return Err(format!(
+                "GreaterEqual expects 2 inputs, got {}",
+                inputs.len()
+            ));
         }
 
         let input1 = inputs[0];
@@ -565,7 +578,10 @@ impl ExecutableOp for EqualOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 2 {
-            return Err(format!("Equal expects 2 inputs, got {}", input_shapes.len()));
+            return Err(format!(
+                "Equal expects 2 inputs, got {}",
+                input_shapes.len()
+            ));
         }
         let output_shape = broadcast_shapes(input_shapes[0], input_shapes[1])?;
         Ok(vec![output_shape])
@@ -610,7 +626,10 @@ impl ExecutableOp for NotEqualOp {
 
     fn infer_output_shapes(&self, input_shapes: &[&[usize]]) -> Result<Vec<Vec<usize>>, String> {
         if input_shapes.len() != 2 {
-            return Err(format!("NotEqual expects 2 inputs, got {}", input_shapes.len()));
+            return Err(format!(
+                "NotEqual expects 2 inputs, got {}",
+                input_shapes.len()
+            ));
         }
         let output_shape = broadcast_shapes(input_shapes[0], input_shapes[1])?;
         Ok(vec![output_shape])

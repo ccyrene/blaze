@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ir/graph.rs//! Computation Graph
+//! Computation Graph
+
 //!
 //! This module defines the core computation graph structure for Blaze. The graph
 //! is a directed acyclic graph (DAG) where nodes represent operations and edges
@@ -13,6 +14,7 @@ use crate::tensor::{Tensor, TensorMeta};
 use crate::{Error, Result};
 
 use super::{Node, NodeId, OpType, TensorInfo};
+use crate::DType;
 
 /// A computation graph representing a neural network
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -129,7 +131,7 @@ impl Graph {
         }
 
         // Mark the node as an output
-        if let Some(node) = self.get_node_mut(node_id) {
+        if let Ok(node) = self.get_node_mut(node_id) {
             node.set_output(true);
         }
 
@@ -322,7 +324,7 @@ impl GraphBuilder {
         &mut self,
         name: String,
         shape: Vec<isize>,
-        dtype: super::DType,
+        dtype: crate::DType,
     ) -> Result<NodeId> {
         let id = self.graph.next_node_id();
         let mut node = Node::with_name(id, OpType::Input, Vec::new(), name);

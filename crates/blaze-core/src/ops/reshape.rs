@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ops/reshape.rs//! Tensor Reshape Operations
+//! Tensor Reshape Operations
+
 //!
 //! This module contains implementations of tensor shape manipulation operations
 //! such as reshape, flatten, transpose, squeeze, and unsqueeze.
@@ -69,9 +70,7 @@ impl ExecutableOp for ReshapeOp {
         for (i, &dim) in target_shape.iter().enumerate() {
             if dim == -1 {
                 if inferred_dim_idx.is_some() {
-                    return Err(
-                        "Reshape: only one dimension can be inferred (-1)".to_string(),
-                    );
+                    return Err("Reshape: only one dimension can be inferred (-1)".to_string());
                 }
                 inferred_dim_idx = Some(i);
                 output_shape.push(0); // Placeholder
@@ -113,10 +112,7 @@ impl ExecutableOp for ReshapeOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Reshape expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Reshape expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -142,10 +138,7 @@ pub struct FlattenAttrs {
 
 impl FlattenAttrs {
     pub fn new(start_dim: usize, end_dim: usize) -> Self {
-        Self {
-            start_dim,
-            end_dim,
-        }
+        Self { start_dim, end_dim }
     }
 }
 
@@ -243,10 +236,7 @@ impl ExecutableOp for FlattenOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Flatten expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Flatten expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -318,10 +308,7 @@ impl ExecutableOp for TransposeOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Transpose expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Transpose expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -334,10 +321,11 @@ impl ExecutableOp for TransposeOp {
             ));
         }
 
-        let dim0 = Dim::from(self.dim0.min(rank - 1));
-        let dim1 = Dim::from(self.dim1.min(rank - 1));
+        let dim0 = self.dim0.min(rank - 1);
+        let dim1 = self.dim1.min(rank - 1);
 
-        let output = input.clone().swap_axes(dim0, dim1);
+        let mut output = input.clone();
+        output.swap_axes(dim0, dim1);
 
         Ok(vec![output])
     }
@@ -409,7 +397,8 @@ impl ExecutableOp for SqueezeOp {
             Ok(vec![output_shape])
         } else {
             // Remove all dimensions of size 1
-            let output_shape: Vec<usize> = input_shape.iter().filter(|&&x| x != 1).cloned().collect();
+            let output_shape: Vec<usize> =
+                input_shape.iter().filter(|&&x| x != 1).cloned().collect();
             if output_shape.is_empty() {
                 // Scalar result
                 Ok(vec![vec![]])
@@ -421,10 +410,7 @@ impl ExecutableOp for SqueezeOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Squeeze expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Squeeze expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -439,14 +425,14 @@ impl ExecutableOp for SqueezeOp {
             }
 
             let axis = Axis(dim);
-            let output = input.remove_axis(axis);
+            let output = input.clone().remove_axis(axis);
             Ok(vec![output.into_dyn()])
         } else {
             // Remove all axes of size 1
             let mut output = input.clone();
             for axis in (0..rank).rev() {
                 if output.len_of(Axis(axis)) == 1 {
-                    output.remove_axis(Axis(axis));
+                    output = output.remove_axis(Axis(axis));
                 }
             }
             Ok(vec![output])
@@ -505,10 +491,7 @@ impl ExecutableOp for UnsqueezeOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Unsqueeze expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Unsqueeze expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -602,10 +585,7 @@ impl ExecutableOp for PermuteOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 1 {
-            return Err(format!(
-                "Permute expects 1 input, got {}",
-                inputs.len()
-            ));
+            return Err(format!("Permute expects 1 input, got {}", inputs.len()));
         }
 
         let input = inputs[0];
@@ -623,7 +603,7 @@ impl ExecutableOp for PermuteOp {
         let mut output = input.clone();
         for (i, &dim) in self.dims.iter().enumerate() {
             if i != dim {
-                output = output.swap_axes(Dim::from(i), Dim::from(dim));
+                output.swap_axes(i, dim);
             }
         }
 
@@ -634,7 +614,7 @@ impl ExecutableOp for PermuteOp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ndarray::arr2, arr3, arr4;
+    use ndarray::{arr2, arr3, arr4};
 
     #[test]
     fn test_reshape_basic() {
@@ -643,7 +623,10 @@ mod tests {
         let result = op.execute(&[&input]).unwrap();
         let expected_shape = vec![6];
         assert_eq!(result[0].shape(), &expected_shape[..]);
-        assert_eq!(result[0].as_slice().unwrap(), &[1.0, 2.0, 3.0, 4.0, 5.0, 6.0]);
+        assert_eq!(
+            result[0].as_slice().unwrap(),
+            &[1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+        );
     }
 
     #[test]
@@ -665,11 +648,7 @@ mod tests {
     #[test]
     fn test_flatten_basic() {
         let op = FlattenOp::default();
-        let input = arr3(&[
-            [[1.0, 2.0], [3.0, 4.0]],
-            [[5.0, 6.0], [7.0, 8.0]],
-        ])
-        .into_dyn();
+        let input = arr3(&[[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]]).into_dyn();
         let result = op.execute(&[&input]).unwrap();
         assert_eq!(result[0].shape(), &[2, 8]);
     }
@@ -678,14 +657,8 @@ mod tests {
     fn test_flatten_range() {
         let op = FlattenOp::new(1, 2);
         let input = arr4(&[
-            [
-                [[1.0, 2.0], [3.0, 4.0]],
-                [[5.0, 6.0], [7.0, 8.0]],
-            ],
-            [
-                [[9.0, 10.0], [11.0, 12.0]],
-                [[13.0, 14.0], [15.0, 16.0]],
-            ],
+            [[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]],
+            [[[9.0, 10.0], [11.0, 12.0]], [[13.0, 14.0], [15.0, 16.0]]],
         ])
         .into_dyn();
         let result = op.execute(&[&input]).unwrap();
@@ -704,11 +677,7 @@ mod tests {
     #[test]
     fn test_transpose_3d() {
         let op = TransposeOp::new(1, 2);
-        let input = arr3(&[
-            [[1.0, 2.0], [3.0, 4.0]],
-            [[5.0, 6.0], [7.0, 8.0]],
-        ])
-        .into_dyn();
+        let input = arr3(&[[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]]).into_dyn();
         let result = op.execute(&[&input]).unwrap();
         assert_eq!(result[0].shape(), &[2, 2, 2]);
     }
@@ -716,7 +685,9 @@ mod tests {
     #[test]
     fn test_squeeze_specific() {
         let op = SqueezeOp::at(0);
-        let input = ndarray::ArrayD::from_shape_vec(vec![1, 2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let input =
+            ndarray::ArrayD::from_shape_vec(vec![1, 2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+                .unwrap();
         let result = op.execute(&[&input]).unwrap();
         assert_eq!(result[0].shape(), &[2, 3]);
     }
@@ -724,7 +695,9 @@ mod tests {
     #[test]
     fn test_squeeze_all() {
         let op = SqueezeOp::all();
-        let input = ndarray::ArrayD::from_shape_vec(vec![1, 2, 1, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let input =
+            ndarray::ArrayD::from_shape_vec(vec![1, 2, 1, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+                .unwrap();
         let result = op.execute(&[&input]).unwrap();
         assert_eq!(result[0].shape(), &[2, 3]);
     }
@@ -732,7 +705,9 @@ mod tests {
     #[test]
     fn test_squeeze_invalid() {
         let op = SqueezeOp::at(1);
-        let input = ndarray::ArrayD::from_shape_vec(vec![1, 2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let input =
+            ndarray::ArrayD::from_shape_vec(vec![1, 2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+                .unwrap();
         let result = op.execute(&[&input]);
         assert!(result.is_err());
     }
@@ -756,11 +731,7 @@ mod tests {
     #[test]
     fn test_permute() {
         let op = PermuteOp::new(vec![2, 0, 1]);
-        let input = arr3(&[
-            [[1.0, 2.0], [3.0, 4.0]],
-            [[5.0, 6.0], [7.0, 8.0]],
-        ])
-        .into_dyn();
+        let input = arr3(&[[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]]).into_dyn();
         let result = op.execute(&[&input]).unwrap();
         assert_eq!(result[0].shape(), &[2, 2, 2]);
         // Check that the data is properly permuted
@@ -771,11 +742,7 @@ mod tests {
     #[test]
     fn test_permute_invalid() {
         let op = PermuteOp::new(vec![0, 1]); // 3 dims, but only 2 in permutation
-        let input = arr3(&[
-            [[1.0, 2.0], [3.0, 4.0]],
-            [[5.0, 6.0], [7.0, 8.0]],
-        ])
-        .into_dyn();
+        let input = arr3(&[[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]]).into_dyn();
         let result = op.execute(&[&input]);
         assert!(result.is_err());
     }

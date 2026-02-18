@@ -1,4 +1,3 @@
-```path/to/blaze/benchmarks/models/mlp.py# Benchmark MLP Model
 #
 # A simple Multi-Layer Perceptron for testing Blaze AI compiler performance
 # This model tests Linear layers and activation functions

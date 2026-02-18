@@ -1,4 +1,3 @@
-```path/to/blaze/benchmarks/models/resnet_mini.py# Mini ResNet Benchmark Model
 #
 # This module implements a simplified ResNet architecture for benchmarking purposes.
 # It tests residual connections, convolutions, batch normalization, and pooling.

@@ -1,3 +1,4 @@
+"""
 Blaze Session Module
 
 This module provides the Session class for running inference with Blaze models.
@@ -31,13 +32,12 @@ class Session:
             verbose: Enable debug output
         """
         self.model_path = model_path
-        self.num_threads = num_threads
+        self._num_threads = num_threads
         self.verbose = verbose
 
         # Set number of threads
-        if num_threads is not None:
-            import rayon
-            rayon.initialize(num_threads=num_threads)
+        # Thread count is passed to Rust executor via PyO3
+        # rayon global pool is configured inside Rust, not from Python
 
         # Load the model (placeholder - in real implementation, this calls Rust)
         self._load_model()
@@ -184,10 +184,8 @@ class Session:
 
     @property
     def num_threads(self) -> int:
-        """
-        Get the number of threads being used.
-        """
-        return self.num_threads if self.num_threads else self._get_default_num_threads()
+        """Get the number of threads being used."""
+        return self._num_threads if self._num_threads else self._get_default_num_threads()
 
     def _get_default_num_threads(self) -> int:
         """
@@ -312,11 +310,8 @@ class Session:
         memory_info = process.memory_info()
 
         return {
-            'rss_mb': memory_info.rss / (1024 * 1024),  # Resident Set Size
-            'vms_mb': memory_info.vms / (1024 * 1024),  # Virtual Memory Size
-        'percent': memory_info.percent,
-        'available_mb': memory_info.available / (1024 * 1024),
-        'used_mb': (memory_info.total - memory_info.available) / (1024 * 1024),
+            'rss_mb': memory_info.rss / (1024 * 1024),
+            'vms_mb': memory_info.vms / (1024 * 1024),
         }
 
     def close(self):

@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ops/reduce.rs//! Reduction Operations
+//! Reduction Operations
+
 //!
 //! This module contains implementations of reduction operations that
 //! compute scalar or reduced-dimension values from tensors.

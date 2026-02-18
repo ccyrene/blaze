@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ops/norm.rs//! Normalization Operations
+//! Normalization Operations
+
 //!
 //! This module contains implementations of various normalization operations
 //! used in neural networks, including BatchNorm, LayerNorm, InstanceNorm, and GroupNorm.
@@ -124,8 +125,8 @@ impl ExecutableOp for BatchNorm2dOp {
             if inputs.len() < 5 {
                 return Err("BatchNorm2d with affine=true requires 5 inputs".to_string());
             }
-            let weight = inputs[1];
-            let bias = inputs[4];
+            let weight = inputs[1].clone();
+            let bias = inputs[4].clone();
 
             if weight.len() != num_channels || bias.len() != num_channels {
                 return Err(format!(
@@ -272,7 +273,8 @@ impl ExecutableOp for LayerNormOp {
         }
 
         // Validate normalized shape matches input shape
-        let input_normalized_dims: Vec<usize> = input_shape[input_shape.len() - normalized_dims..].to_vec();
+        let input_normalized_dims: Vec<usize> =
+            input_shape[input_shape.len() - normalized_dims..].to_vec();
         if normalized_shape != input_normalized_dims {
             return Err(format!(
                 "Normalized shape {:?} doesn't match last {} dims of input {:?}",
@@ -287,8 +289,8 @@ impl ExecutableOp for LayerNormOp {
             if inputs.len() < 3 {
                 return Err("LayerNorm with elementwise_affine=true requires 3 inputs".to_string());
             }
-            let weight = inputs[1];
-            let bias = inputs[2];
+            let weight = inputs[1].clone();
+            let bias = inputs[2].clone();
 
             if weight.len() != normalized_shape.iter().product::<usize>() {
                 return Err(format!(
@@ -451,8 +453,8 @@ impl ExecutableOp for InstanceNorm2dOp {
 
         // Get gamma and beta if affine
         let (gamma, beta) = if self.affine {
-            let weight = inputs[1];
-            let bias = inputs[4];
+            let weight = inputs[1].clone();
+            let bias = inputs[4].clone();
             (weight, bias)
         } else {
             let gamma = ArrayD::from_elem(vec![num_channels], 1.0);
@@ -590,8 +592,8 @@ impl ExecutableOp for GroupNormOp {
 
         // Get gamma and beta if affine
         let (gamma, beta) = if self.affine {
-            let weight = inputs[1];
-            let bias = inputs[4];
+            let weight = inputs[1].clone();
+            let bias = inputs[4].clone();
             (weight, bias)
         } else {
             let gamma = ArrayD::from_elem(vec![num_channels], 1.0);
@@ -643,7 +645,6 @@ impl ExecutableOp for GroupNormOp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ndarray::arr4;
 
     #[test]
     fn test_batch_norm_2d() {
@@ -652,23 +653,26 @@ mod tests {
         // Input: batch=2, channels=3, height=2, width=2
         let input = arr4(&[
             [
-                [[1.0, 2.0], [3.0, 4.0]],  // channel 0
-                [[5.0, 6.0], [7.0, 8.0]],  // channel 1
-                [[9.0, 10.0], [11.0, 12.0]]  // channel 2
+                [[1.0, 2.0], [3.0, 4.0]],    // channel 0
+                [[5.0, 6.0], [7.0, 8.0]],    // channel 1
+                [[9.0, 10.0], [11.0, 12.0]], // channel 2
             ],
             [
                 [[0.0, 1.0], [2.0, 3.0]],
                 [[4.0, 5.0], [6.0, 7.0]],
-                [[8.0, 9.0], [10.0, 11.0]]
-            ]
-        ]).into_dyn();
+                [[8.0, 9.0], [10.0, 11.0]],
+            ],
+        ])
+        .into_dyn();
 
         let running_mean = ArrayD::from_vec(vec![0.0, 0.0, 0.0]);
         let running_var = ArrayD::from_vec(vec![1.0, 1.0, 1.0]);
         let weight = ArrayD::from_vec(vec![1.0, 1.0, 1.0]);
         let bias = ArrayD::from_vec(vec![0.0, 0.0, 0.0]);
 
-        let result = op.execute(&[&input, &weight, &running_mean, &running_var, &bias]).unwrap();
+        let result = op
+            .execute(&[&input, &weight, &running_mean, &running_var, &bias])
+            .unwrap();
 
         // Check output shape matches input shape
         assert_eq!(result[0].shape(), input.shape());
@@ -683,7 +687,8 @@ mod tests {
         let op = LayerNormOp::new(attrs);
 
         // Input: shape (2, 3) - normalize over last dimension
-        let input = ndarray::ArrayD::from_shape_vec(vec![2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let input = ndarray::ArrayD::from_shape_vec(vec![2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+            .unwrap();
         let weight = ndarray::ArrayD::from_elem(vec![3], 1.0);
         let bias = ndarray::ArrayD::from_elem(vec![3], 0.0);
 
@@ -700,21 +705,21 @@ mod tests {
         // Input: batch=2, channels=2, height=2, width=2
         let input = arr4(&[
             [
-                [[1.0, 2.0], [3.0, 4.0]],  // channel 0
-                [[5.0, 6.0], [7.0, 8.0]]   // channel 1
+                [[1.0, 2.0], [3.0, 4.0]], // channel 0
+                [[5.0, 6.0], [7.0, 8.0]], // channel 1
             ],
-            [
-                [[0.0, 1.0], [2.0, 3.0]],
-                [[4.0, 5.0], [6.0, 7.0]]
-            ]
-        ]).into_dyn();
+            [[[0.0, 1.0], [2.0, 3.0]], [[4.0, 5.0], [6.0, 7.0]]],
+        ])
+        .into_dyn();
 
         let running_mean = ArrayD::from_vec(vec![0.0, 0.0]);
         let running_var = ArrayD::from_vec(vec![1.0, 1.0]);
         let weight = ArrayD::from_vec(vec![1.0, 1.0]);
         let bias = ArrayD::from_vec(vec![0.0, 0.0]);
 
-        let result = op.execute(&[&input, &weight, &running_mean, &running_var, &bias]).unwrap();
+        let result = op
+            .execute(&[&input, &weight, &running_mean, &running_var, &bias])
+            .unwrap();
 
         assert_eq!(result[0].shape(), input.shape());
     }
@@ -725,18 +730,21 @@ mod tests {
 
         // Input: batch=1, channels=4, height=2, width=2
         let input = arr4(&[[
-            [[1.0, 2.0], [3.0, 4.0]],  // channel 0 (group 0)
-            [[5.0, 6.0], [7.0, 8.0]],  // channel 1 (group 0)
+            [[1.0, 2.0], [3.0, 4.0]],     // channel 0 (group 0)
+            [[5.0, 6.0], [7.0, 8.0]],     // channel 1 (group 0)
             [[9.0, 10.0], [11.0, 12.0]],  // channel 2 (group 1)
-            [[13.0, 14.0], [15.0, 16.0]]   // channel 3 (group 1)
-        ]]).into_dyn();
+            [[13.0, 14.0], [15.0, 16.0]], // channel 3 (group 1)
+        ]])
+        .into_dyn();
 
         let running_mean = ArrayD::from_vec(vec![0.0, 0.0, 0.0, 0.0]);
         let running_var = ArrayD::from_vec(vec![1.0, 1.0, 1.0, 1.0]);
         let weight = ArrayD::from_vec(vec![1.0, 1.0, 1.0, 1.0]);
         let bias = ArrayD::from_vec(vec![0.0, 0.0, 0.0, 0.0]);
 
-        let result = op.execute(&[&input, &weight, &running_mean, &running_var, &bias]).unwrap();
+        let result = op
+            .execute(&[&input, &weight, &running_mean, &running_var, &bias])
+            .unwrap();
 
         assert_eq!(result[0].shape(), input.shape());
     }
@@ -760,7 +768,8 @@ mod tests {
     fn test_layer_norm_default_shape() {
         let op = LayerNormOp::default();
 
-        let input = ndarray::ArrayD::from_shape_vec(vec![2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let input = ndarray::ArrayD::from_shape_vec(vec![2, 3], vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+            .unwrap();
         let weight = ndarray::ArrayD::from_elem(vec![3], 1.0);
         let bias = ndarray::ArrayD::from_elem(vec![3], 0.0);
 
@@ -776,8 +785,9 @@ mod tests {
             [[1.0, 2.0], [3.0, 4.0]],
             [[5.0, 6.0], [7.0, 8.0]],
             [[9.0, 10.0], [11.0, 12.0]],
-            [[13.0, 14.0], [15.0, 16.0]]
-        ]]).into_dyn();
+            [[13.0, 14.0], [15.0, 16.0]],
+        ]])
+        .into_dyn();
 
         let running_mean = ArrayD::from_vec(vec![0.0, 0.0, 0.0, 0.0]);
         let running_var = ArrayD::from_vec(vec![1.0, 1.0, 1.0, 1.0]);

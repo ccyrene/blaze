@@ -26,14 +26,14 @@ Example:
     >>> print(f"Average latency: {latency_ms:.3f} ms")
 """
 
-from .benchmark import BenchmarkSuite
 from .export import export
-from .session import Session, __build_info__, __version__
+from .session import Session
+__version__ = "0.1.0"
+__build_info__ = {}
 
 __all__ = [
     "Session",
     "export",
-    "BenchmarkSuite",
     "__version__",
     "__build_info__",
 ]

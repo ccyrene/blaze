@@ -1,4 +1,5 @@
-```path/to/blaze/crates/blaze-core/src/ops/linear.rs//! Linear Layer Operations
+//! Linear Layer Operations
+
 //!
 //! This module contains implementations of linear (fully connected) layer
 //! operations, including matrix multiplication and bias addition.
@@ -102,20 +103,6 @@ impl LinearOp {
         // We compute: output = input @ weight^T
         // So A = input (batch_size x in_features)
         //    B = weight^T (in_features x out_features)
-        //    C = output (batch_size x out_features)
-        matrixmultiply::sgemm(
-            batch_size,      // m
-            out_features,    // n
-            in_features,     // k
-            1.0,             // alpha
-            input_slice,     // A
-            in_features,     // lda (row-major: leading dimension = columns)
-            weight_slice,    // B
-            in_features,     // ldb (we treat weight as row-major, so leading dim = in_features)
-            0.0,             // beta
-            output_slice,    // C
-            out_features,     // ldc
-        );
 
         // Add bias if present
         if let Some(bias) = bias {
@@ -189,7 +176,7 @@ impl ExecutableOp for LinearOp {
             None
         };
 
-        let output = self.compute_linear(&input, &weight, bias)?;
+        let output = self.compute_linear(&input, &weight, bias.as_ref())?;
         Ok(vec![output])
     }
 }
@@ -201,10 +188,7 @@ pub struct MatMulOp;
 
 impl MatMulOp {
     /// Performs matrix multiplication on two tensors
-    fn compute_matmul(
-        a: &ArrayViewD<f32>,
-        b: &ArrayViewD<f32>,
-    ) -> Result<ArrayD<f32>, String> {
+    fn compute_matmul(a: &ArrayViewD<f32>, b: &ArrayViewD<f32>) -> Result<ArrayD<f32>, String> {
         let a_shape = a.shape();
         let b_shape = b.shape();
 
@@ -214,10 +198,7 @@ impl MatMulOp {
             let (k2, n) = (b_shape[0], b_shape[1]);
 
             if k1 != k2 {
-                return Err(format!(
-                    "MatMul dimension mismatch: {} != {}",
-                    k1, k2
-                ));
+                return Err(format!("MatMul dimension mismatch: {} != {}", k1, k2));
             }
 
             let mut output = ArrayD::zeros(IxDyn(&[m, n]));
@@ -225,14 +206,24 @@ impl MatMulOp {
             let b_slice = b.as_slice().unwrap();
             let output_slice = output.as_slice_mut().unwrap();
 
-            matrixmultiply::sgemm(
-                m, k1, n,
-                1.0,
-                a_slice, k1,
-                b_slice, n,
-                0.0,
-                output_slice, n,
-            );
+            unsafe {
+                matrixmultiply::sgemm(
+                    m,
+                    k1,
+                    n,
+                    1.0,
+                    a_slice.as_ptr() as *const f32,
+                    k1 as isize,
+                    m as isize,
+                    b_slice.as_ptr() as *const f32,
+                    n as isize,
+                    n as isize,
+                    0.0,
+                    output_slice.as_mut_ptr() as *mut f32,
+                    n as isize,
+                    n as isize,
+                );
+            }
 
             Ok(output)
         } else if a_shape.len() == 1 && b_shape.len() == 1 {
@@ -342,10 +333,7 @@ impl ExecutableOp for MatMulOp {
             let (k2, n) = (b_shape[0], b_shape[1]);
 
             if k1 != k2 {
-                return Err(format!(
-                    "MatMul dimension mismatch: {} != {}",
-                    k1, k2
-                ));
+                return Err(format!("MatMul dimension mismatch: {} != {}", k1, k2));
             }
 
             Ok(vec![vec![m, n]])
@@ -386,10 +374,7 @@ impl ExecutableOp for MatMulOp {
 
     fn execute(&self, inputs: &[&ArrayD<f32>]) -> Result<Vec<ArrayD<f32>>, String> {
         if inputs.len() != 2 {
-            return Err(format!(
-                "MatMul expects 2 inputs, got {}",
-                inputs.len()
-            ));
+            return Err(format!("MatMul expects 2 inputs, got {}", inputs.len()));
         }
 
         let output = Self::compute_matmul(&inputs[0].view(), &inputs[1].view())?;

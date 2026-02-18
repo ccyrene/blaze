@@ -1,33 +1,23 @@
-```path/to/home/rungrod/blaze/crates/blaze-core/src/lib.rs//! Blaze Core - Intermediate Representation and Graph Foundation
-//!
-//! This crate provides the core data structures and types for the Blaze AI compiler,
-//! including the IR (Intermediate Representation), computation graph, tensor types,
-//! and operation definitions.
+//! Blaze Core - IR, Graph, Tensors, and Op definitions
 
 pub mod dtype;
 pub mod tensor;
-
 pub mod ir;
 pub mod ops;
 pub mod tensor_impl;
 
-// Re-export commonly used types
 pub use dtype::DType;
 pub use tensor::{Tensor, TensorMeta, TensorShape};
-
 pub use ir::{Graph, GraphBuilder, Node, NodeId, OpType};
-pub use ops::*;
 
-/// Result type alias for Blaze operations
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// Error types for Blaze core operations
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("Invalid tensor shape: {0}")]
+    #[error("Invalid shape: {0}")]
     InvalidShape(String),
 
-    #[error("Invalid data type: expected {expected:?}, got {actual:?}")]
+    #[error("Invalid dtype: expected {expected:?}, got {actual:?}")]
     InvalidDType { expected: DType, actual: DType },
 
     #[error("Operation not supported: {op}")]
@@ -55,8 +45,5 @@ pub enum Error {
     InvalidAttribute(String),
 }
 
-/// Version constant for the Blaze IR format
 pub const IR_VERSION: u32 = 1;
-
-/// Magic bytes for .blaze file format
 pub const MAGIC_BYTES: &[u8; 4] = b"BLZE";
