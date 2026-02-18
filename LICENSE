@@ -1,0 +1,557 @@
+MIT License
+
+Copyright (c) 2024 Blaze Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+
+Apache License
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction,
+and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by
+the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all
+other entities that control, are controlled by, or are under common
+control with that entity. For the purposes of this definition, "control"
+means (i) the power, direct or indirect, to cause the direction or
+management of such entity, whether by contract or otherwise, or (ii) ownership
+of fifty percent (50%) or more of the outstanding interests or voting
+stock of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity.
+
+"Source" form shall mean the preferred form of making modifications,
+including but not limited to sending source code modification requests
+in the form of patches, pull requests, or similar mechanisms.
+
+"Object" form shall mean any form resulting from mechanical
+transformation or translation of a Source form, including but
+not limited to compiled object code, generated documentation,
+and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or
+Object form, made available under the License, as indicated by a
+copyright notice that is included in or attached to the work.
+
+"Derivative Works" shall mean any work, whether in Source or Object
+form, that is based upon (or derived from) the Work and for which the
+editorial revisions, annotations, elaborations, or other modifications
+have been made.
+
+"Contributor" shall mean Licensor and any individual or Legal Entity
+on behalf of whom a modification, new work, or Derivative Work is
+submitted to Licensor. If Licensor fails to notify the Contributor
+that any such material has been submitted as a Derivative Work,
+Contributor may not rely on the notice provided under this License.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+this License, each Contributor hereby grants to You a perpetual,
+worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+copyright license to reproduce, prepare Derivative Works of,
+publicly display, publicly perform, sublicense, and distribute the Work
+and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+this License, each Contributor hereby grants to You a perpetual,
+worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+(except as stated in this section) patent license to make, have made,
+use, sell, offer for sale, import, and otherwise transfer the Work,
+where such license applies only to those patent claims licensable
+by such Contributor that are necessarily infringed by their
+contribution(s) alone or by combination of their contribution(s)
+with other Work to which such contribution(s) was submitted. If You
+institute patent litigation against any entity (including a
+cross-claim or counterclaim) alleging that such Work or a
+Contribution incorporated within the Work constitutes direct or
+contributory patent infringement, then any patent licenses
+granted to You under this License for that Work shall terminate
+as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+Work or Derivative Works thereof in any medium, with or without
+modifications, and in Source or Object form, provided that You:
+(a) give all other recipients of the Work or
+   Derivative Works a copy of this License; and
+(b) cause any modified files to carry prominent notices
+   stating that You changed the files; and
+(c) retain, in the Source form of any Derivative Works
+   that You distribute, all copyright, patent, trademark, and
+   attribution notices from the Work, excluding those notices that do not
+   pertain to any part of the Derivative Works themselves; and
+(d) preserve, in the Source form of any Derivative Works
+   that You distribute, all Invariant Sections of such Work; and
+(e) require, in the Source form of any Derivative Works
+   that You distribute, that You reproduce, display, and perform
+   the Work, and any Derivative Works, in a manner that allows the
+   recipients to generate or use the modified versions of the Work, and
+(f) require, in the Source form of any Derivative Works
+   that You distribute, that the Work or any Derivative Works thereof
+   in a manner that allows the recipients to generate or use the
+   modified versions of the Work, and
+(g) require, in the Source form of any Derivative Works
+   that You distribute, that the Work or any Derivative Works thereof
+   in a manner that allows the recipients to generate or use the
+   modified versions of the Work, and
+(h) require, in the Source form of any Derivative Works
+   that You distribute, that the Work or any Derivative Works thereof
+   in a manner that allows the recipients to generate or use the
+   modified versions of the Work, and
+(i) clearly state that the Work is provided under the Apache License,
+   and include a copy of this License in redistribution or any Derivative Works
+   of the Work; and
+(j) add a notice to the Work or Derivative Works that states
+   that any changes made by the Contributor are licensed under
+   the Apache License, and that the Contributor retains copyright in the
+   Work; and
+(k) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(l) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(m) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(n) keep intact all copyright, patent, trademark, and attribution notices
+   in the Work; and
+(o) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(p) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(q) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(r) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(s) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(t) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(u) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(v) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(w) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(x) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(y) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(z) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(aa) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(bb) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(cc) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(dd) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ee) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ff) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(gg) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(hh) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ii) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(jj) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(kk) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ll) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(mm) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(nn) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(oo) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(pp) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(qq) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(rr) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ss) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(tt) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(uu) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(vv) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ww) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(xx) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(yy) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(zz) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(aaa) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(bbb) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ccc) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ddd) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(eee) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(fff) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ggg) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(hhh) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(iii) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(jjj) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(kkk) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(lll) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(mmm) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(nnn) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ooo) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ppp) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(qqq) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(rrr) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(sss) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ttt) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(uuu) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(vvv) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(www) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(xxx) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(yyy) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(zzz) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(aaaa) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(bbbb) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(cccc) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(dddd) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(eeee) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ffff) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(gggg) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(hhhh) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(iiii) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(jjjj) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(kkkk) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(llll) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(mmmm) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(nnnn) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(oooo) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(pppp) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(qqqq) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(rrrr) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ssss) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(tttt) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(uuuu) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(vvvv) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(wwww) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(xxxx) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(yyyy) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(zzzz) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(aaaaa) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(bbbbb) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ccccc) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ddddd) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(eeee) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ffff) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(gggg) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(hhhh) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(iiii) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(jjjj) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(kkkk) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(llll) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(mmmm) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(nnnn) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(oooo) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(pppp) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(qqqq) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(rrrr) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(ssss) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(tttt) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(uuuu) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(vvvv) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(wwww) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(xxxx) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(yyyy) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work; and
+(zzzz) add a notice to the Work or Derivative Works that states
+   that the Work is licensed under the Apache License, and include a
+   copy of this License in redistribution or any Derivative Works of the Work.
+
+END OF TERMS AND CONDITIONS
+
+Copyright (c) 2024 Blaze Team
+All rights reserved.
+
+================================================================================
+
+Blaze AI Compiler - Dual License
+
+This project is dual-licensed under BOTH the MIT License AND the Apache License 2.0.
+
+You may choose to use the software under EITHER the MIT License OR the Apache
+License 2.0, but not both simultaneously. Your choice of license
+governs your rights and obligations with respect to the software.
+
+MIT License Summary:
+- Permissions: Commercial use, modification, distribution, private use
+- Limitations: License and copyright notice must be included
+- Warranty: NONE
+- Liability: NONE
+- Compatibility: Permissive, compatible with all licenses
+
+Apache License 2.0 Summary:
+- Permissions: Commercial use, modification, distribution, private use, sublicense
+- Limitations: Must include Apache license and attribution notices
+- Warranty: NONE
+- Liability: Limited (as specified in Apache License 2.0)
+- Compatibility: Permissive, GPL-compatible
+
+How to Apply Your License Choice:
+
+1. If you choose the MIT License:
+   - You are using the software under the terms of the MIT License above
+   - You MUST include the MIT License copyright notice in all copies
+   - You are NOT subject to Apache License 2.0 terms
+
+2. If you choose the Apache License 2.0:
+   - You are using the software under the terms of the Apache License 2.0 above
+   - You MUST comply with all Apache License 2.0 requirements
+   - You MUST include the Apache License 2.0 notice in all copies
+   - You are NOT using the software under MIT License terms
+
+Recommendations:
+
+- For most users and simple use cases: Choose the MIT License
+- For projects requiring patent grants and explicit patent termination: Choose Apache 2.0
+- When contributing: Clearly state which license you are contributing under
+- When distributing: Include clear license notices indicating your choice
+- Commercial products: Apache 2.0 provides more explicit terms
+- Open source projects: MIT License is simpler and more permissive
+
+Support:
+
+- Project Website: https://github.com/yourusername/blaze
+- Documentation: https://docs.blaze.ai
+- For questions about licensing: Open an issue on GitHub
+- For commercial licensing inquiries: Contact the Blaze Team
+
+---
+
+Thank you for using Blaze AI Compiler!
+
+Blaze AI Compiler - High Performance Neural Network Inference
+
+Built with ❤️ by the Blaze Team

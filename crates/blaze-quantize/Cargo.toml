@@ -1,0 +1,19 @@
+[package]
+name = "blaze-quantize"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blaze-core = { workspace = true }
+ndarray = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+thiserror = "1.0"
+rayon = { workspace = true }
+
+[dev-dependencies]
+approx = "0.5"

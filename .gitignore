@@ -1,0 +1,158 @@
+# ============================================
+# Rust Build Artifacts
+# ============================================
+
+# Compiled binaries and libraries
+/target/
+**/*.rs.bk
+*.pdb
+
+# Cargo
+Cargo.lock
+
+# ============================================
+# Python Build Artifacts
+# ============================================
+
+# Byte-compiled Python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+/build/
+/dist/
+*.egg-info/
+*.egg
+
+# Maturin build artifacts
+*.whl
+*.so
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# ============================================
+# IDE and Editor Files
+# ============================================
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains / PyCharm / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*.swn
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+\#*.md
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints
+
+# ============================================
+# OS Files
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.AppleSingle
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.nfs*
+
+# ============================================
+# Project Specific
+# ============================================
+
+# Benchmark artifacts
+/tmp/blaze_benchmark/
+benchmarks/results/*.csv
+benchmarks/results/*.html
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.coverage.*
+coverage.xml
+*.cover
+.hypo/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================
+# Temporary and Cache Files
+# ============================================
+
+# General temp files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Log files
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Debug and Profiling
+# ============================================
+
+# Profiling data
+*.prof
+*.pprof
+*.trace
+flamegraph.svg
+callgrind.out.*
+perf.data
+
+# ============================================
+# Large Files
+# ============================================
+
+# Files larger than 50MB (except for .whl distribution)
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z

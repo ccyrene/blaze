@@ -1,0 +1,171 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "blaze"
+description = "High-performance AI compiler with PyTorch compatibility and optimized CPU inference"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT OR Apache-2.0"}
+authors = [
+    {name = "Blaze Team", email = "team@blaze.ai"}
+]
+keywords = [
+    "ai",
+    "machine-learning",
+    "deep-learning",
+    "neural-networks",
+    "inference",
+    "pytorch",
+    "compiler",
+    "rust",
+    "optimization",
+    "quantization"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Compilers",
+]
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/blaze"
+Documentation = "https://blaze-ai.readthedocs.io"
+Repository = "https://github.com/yourusername/blaze"
+"Bug Tracker" = "https://github.com/yourusername/blaze/issues"
+
+[project.scripts]
+test = "pytest tests/python"
+lint = "ruff check python/blaze"
+format = "black python/blaze benchmarks"
+type-check = "mypy python/blaze"
+
+[tool.maturin]
+python-source = "python"
+module-name = "blaze"
+features = ["pyo3/extension-module"]
+
+[tool.maturin.targets]
+"blaze._blaze" = {path = "crates/blaze-py/src/lib.rs", features = ["pyo3/extension-module"]}
+
+[tool.maturin.bindings.crates-blaze-py]
+forced-type = ["cdylib"]
+name = "blaze"
+
+[tool.maturin.workspace-dependencies]
+"blaze-core" = { path = "crates/blaze-core" }
+"blaze-compiler" = { path = "crates/blaze-compiler" }
+"blaze-runtime" = { path = "crates/blaze-runtime" }
+"blaze-serialize" = { path = "crates/blaze-serialize" }
+"blaze-quantize" = { path = "crates/blaze-quantize" }
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | target
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+select = ["E", "F", "I", "N", "W", "C90"]
+ignore = []
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".tox",
+    ".venv",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "venv",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["blaze"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = "numpy.*"
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+python_files = ["test_*.py"]
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=python/blaze --cov-report=term-missing --cov-report=html"
+
+[tool.coverage.run]
+source = ["python/blaze"]
+omit = [
+    "tests/python/*",
+    "*/test_*.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
